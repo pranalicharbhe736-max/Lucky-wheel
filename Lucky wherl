@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lucky Draw Wheel</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #f4f4f4;
+    }
+    canvas {
+        margin-top: 30px;
+    }
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 18px;
+        cursor: pointer;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<h2>🎉 Lucky Draw Wheel 🎉</h2>
+
+<canvas id="wheel" width="400" height="400"></canvas><br>
+<button onclick="spin()">SPIN</button>
+
+<script>
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+
+const items = [
+    "Prize 1",
+    "Prize 2",
+    "Prize 3",
+    "Prize 4",
+    "Prize 5",
+    "Prize 6"
+];
+
+const colors = ["#f94144","#f3722c","#f9c74f","#90be6d","#43aa8b","#577590"];
+let angle = 0;
+
+function drawWheel() {
+    const arc = 2 * Math.PI / items.length;
+    for (let i = 0; i < items.length; i++) {
+        ctx.beginPath();
+        ctx.fillStyle = colors[i];
+        ctx.moveTo(200, 200);
+        ctx.arc(200, 200, 200, angle + i * arc, angle + (i + 1) * arc);
+        ctx.fill();
+
+        ctx.save();
+        ctx.fillStyle = "white";
+        ctx.translate(200, 200);
+        ctx.rotate(angle + (i + 0.5) * arc);
+        ctx.fillText(items[i], 100, 10);
+        ctx.restore();
+    }
+}
+
+function spin() {
+    let spinAngle = Math.random() * 3000 + 2000;
+    let spinTime = 0;
+    let spinInterval = setInterval(() => {
+        angle += 0.3;
+        spinTime += 30;
+        ctx.clearRect(0, 0, 400, 400);
+        drawWheel();
+
+        if (spinTime >= spinAngle) {
+            clearInterval(spinInterval);
+            let selected = Math.floor(((2 * Math.PI - angle % (2 * Math.PI)) / (2 * Math.PI)) * items.length);
+            alert("🎉 Winner: " + items[selected]);
+        }
+    }, 30);
+}
+
+drawWheel();
+</script>
+
+</body>
+</html>
